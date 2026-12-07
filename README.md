@@ -238,3 +238,7 @@ If you use this software or our paper, please cite them:
   url = {https://github.com/epfLLM/meditron}
 }
 </pre>
+
+## Related MCP server
+
+- [NIH RxNorm Drug Terminology MCP](https://mcpstamp.com/free-servers/nih-rxnorm-drug-terminology-mcp/) gives medical LLM agents zero-key lookup for normalized RxNorm drug concepts, ingredients, and clinical codes.
