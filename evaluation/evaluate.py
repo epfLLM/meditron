@@ -1,4 +1,5 @@
 import json
+import math
 import re
 import nltk
 import wandb
@@ -232,13 +233,27 @@ def accuracy_metric(data, **kwargs):
             acc += correct
             counter += 1
 
-    accuracy =  accuracy_score(preds, golds)
+    if not data:
+        return {
+            "accuracy": 0.0,
+            "accuracy_calibrate": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "correct": 0,
+            "counted": 0,
+            "ignored": [],
+            "unable_to_find_answer": 0,
+            "total": 0,
+        }
+
+    accuracy = accuracy_score(preds, golds)
     precision, recall, f1, _ = precision_recall_fscore_support(
         preds, golds, average='weighted', zero_division=0)
-    assert accuracy == acc / len(data)
+    assert math.isclose(accuracy, acc / len(data), rel_tol=1e-9, abs_tol=1e-12)
 
     return {
-        "accuracy": accuracy_score(preds, golds),
+        "accuracy": accuracy,
         "accuracy_calibrate": acc / counter if counter > 0 else 0,
         "precision": precision,
         "recall": recall,
